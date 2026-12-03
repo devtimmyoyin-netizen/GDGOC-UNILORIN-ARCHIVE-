@@ -23,6 +23,8 @@ Work from `dev` using `feat/<issue#>-short-name`, `fix/...`, or `docs/...` branc
 
 > TODO: choose a staging host and configure its deployment credentials before replacing the placeholder workflow with a real deployment.
 
+Ruleset payloads for `main` and `dev` are in `.github/rulesets/`; storing them does not activate repository protection. Add lint, build, and test status checks when stack-specific CI is available.
+
 ## Project docs
 
 - [Product requirements](docs/PRD.md)

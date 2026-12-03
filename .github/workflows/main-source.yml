@@ -15,8 +15,10 @@ jobs:
       - name: Require dev as the pull request source
         env:
           SOURCE_BRANCH: ${{ github.head_ref }}
+          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          TARGET_REPOSITORY: ${{ github.repository }}
         run: |
-          if [ "$SOURCE_BRANCH" != "dev" ]; then
+          if [ "$SOURCE_BRANCH" != "dev" ] || [ "$SOURCE_REPOSITORY" != "$TARGET_REPOSITORY" ]; then
             echo "Pull requests to main must come from dev."
             exit 1
           fi

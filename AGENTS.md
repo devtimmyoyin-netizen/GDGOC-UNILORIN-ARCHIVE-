@@ -14,6 +14,7 @@ The intended application architecture is not selected. Record the decision and c
 - `docs/ARCHITECTURE.md` — architecture and stack decision
 - `docs/API.md` — backend/frontend API handoff contract
 - `.github/` — contribution templates, ownership, and workflow placeholders
+- `.github/rulesets/` — branch-protection ruleset payloads
 
 ## Commands
 
@@ -37,6 +38,7 @@ No install, dev, test, lint, or build commands exist yet because no stack or dep
 - Always link the issue with `Closes #<number>` and keep each change scoped to one issue.
 - Run lint and tests before finishing when they are configured; report unavailable checks explicitly.
 - Obtain review approval and resolve all conversations before merging.
+- Require one approval, dismiss stale approvals, resolve conversations, and preserve linear history as configured by the branch rulesets.
 
 ## Hard rules
 
