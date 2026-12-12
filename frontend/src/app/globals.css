@@ -550,10 +550,6 @@ textarea:focus-visible {
   font-size: 14px;
 }
 
-.detail-submit {
-  flex: 0 0 auto;
-}
-
 .detail-cover-frame {
   height: clamp(240px, 40vw, 510px);
   overflow: hidden;

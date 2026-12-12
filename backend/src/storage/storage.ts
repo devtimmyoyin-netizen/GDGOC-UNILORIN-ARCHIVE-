@@ -1,4 +1,4 @@
-import { copyFile, mkdir, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { env } from '../config/env.js';
@@ -44,7 +44,7 @@ export async function saveFile(localPath: string, key: string): Promise<void> {
   if (supabase) {
     const { error } = await supabase.storage
       .from(env.supabaseBucket)
-      .upload(key, localPath, { upsert: false, contentType: contentTypeFor(key) });
+      .upload(key, await readFile(localPath), { upsert: false, contentType: contentTypeFor(key) });
     if (error) {
       throw new Error(`File storage upload failed for ${key}: ${error.message}`);
     }

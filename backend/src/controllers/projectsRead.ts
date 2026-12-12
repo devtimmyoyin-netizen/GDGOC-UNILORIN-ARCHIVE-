@@ -101,7 +101,7 @@ export async function getProject(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const [project, images] = await Promise.all([
+  const [project, images, members] = await Promise.all([
     pool.query(
       `SELECT id, name, team_name, programme, year, description, builders,
               github_url, live_url, app_file_key, cover_image_key, created_at
@@ -110,6 +110,10 @@ export async function getProject(req: Request, res: Response): Promise<void> {
     ),
     pool.query(
       'SELECT storage_key FROM project_images WHERE project_id = $1 ORDER BY position',
+      [id.data],
+    ),
+    pool.query<{ full_name: string }>(
+      'SELECT full_name FROM team_members WHERE project_id = $1 ORDER BY full_name',
       [id.data],
     ),
   ]);
@@ -133,6 +137,7 @@ export async function getProject(req: Request, res: Response): Promise<void> {
     appFileUrl: row.app_file_key ? publicUrl(row.app_file_key) : null,
     coverImageUrl: publicUrl(row.cover_image_key),
     images: images.rows.map((image) => publicUrl(image.storage_key)),
+    members: members.rows.map((member) => ({ fullName: member.full_name })),
     createdAt: row.created_at,
   });
 }

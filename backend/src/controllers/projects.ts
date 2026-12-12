@@ -46,7 +46,6 @@ export async function createProject(req: Request, res: Response): Promise<void> 
       programme: text(req.body.programme),
       year: text(req.body.year),
       description: text(req.body.description),
-      builders: text(req.body.builders),
       githubUrl: blankToUndefined(req.body.githubUrl),
       liveUrl: blankToUndefined(req.body.liveUrl),
       members,
@@ -144,6 +143,7 @@ export async function createProject(req: Request, res: Response): Promise<void> 
     }
 
     const data = parsed.data;
+    const builderNames = data.members.map((member) => member.fullName);
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
@@ -156,7 +156,7 @@ export async function createProject(req: Request, res: Response): Promise<void> 
          RETURNING id`,
         [
           data.name, data.teamName, programmeName ?? data.programme, data.year, data.description,
-          data.builders, data.githubUrl ?? null, data.liveUrl ?? null, appKey, coverKey,
+          builderNames, data.githubUrl ?? null, data.liveUrl ?? null, appKey, coverKey,
         ],
       );
       const projectId = rows[0].id;

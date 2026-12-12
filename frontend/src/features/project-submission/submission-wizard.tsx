@@ -92,6 +92,8 @@ function validateProjectInfo(form: FormValues): Record<string, string> {
 
   if (form.members.length === 0) {
     errors.members = "Add at least one team member";
+  } else if (form.members.length > 20) {
+    errors.members = "Add 20 team members or fewer";
   }
 
   form.members.forEach((member, index) => {
@@ -293,7 +295,11 @@ export function SubmissionWizard() {
   }
 
   function addMember() {
-    setForm((current) => ({ ...current, members: [...current.members, emptyMember()] }));
+    setForm((current) =>
+      current.members.length >= 20
+        ? current
+        : { ...current, members: [...current.members, emptyMember()] },
+    );
   }
 
   function removeMember(index: number) {
@@ -359,7 +365,7 @@ export function SubmissionWizard() {
         throw new ApiError("The API did not confirm this submission. Please try again.");
       }
 
-      router.push(`/submitted/${encodeURIComponent(result.id)}`);
+      router.replace("/");
     } catch (cause) {
       if (cause instanceof ApiError) {
         setErrors((current) => ({ ...current, ...(cause.fields ?? {}) }));
@@ -431,7 +437,12 @@ export function SubmissionWizard() {
                     <h3 id="builders-heading">Builders</h3>
                     <p>Include a contact and role for each team member.</p>
                   </div>
-                  <button className="text-button" onClick={addMember} type="button">
+                  <button
+                    className="text-button"
+                    disabled={form.members.length >= 20}
+                    onClick={addMember}
+                    type="button"
+                  >
                     + Add builder
                   </button>
                 </div>

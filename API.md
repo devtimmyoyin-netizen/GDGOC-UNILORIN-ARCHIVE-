@@ -110,10 +110,11 @@ Encoding: **`multipart/form-data`** (not JSON).
 | `description` | Yes | Max 500 characters |
 | `githubUrl` | One of three | `https://github.com/<owner>/<repo>` |
 | `liveUrl` | One of three | Valid `http` or `https` URL |
-| `members` | Yes | **A JSON string**: array with at least 1 member, see below |
+| `members` | Yes | **A JSON string**: array with 1 to 20 members, see below |
 | `website` | Honeypot | **Hidden input, always sent empty.** See below |
 
 Leading and trailing spaces are trimmed. Empty `githubUrl` or `liveUrl` fields are treated as not provided, so the frontend can send them blank.
+The stored builder names are derived from each member's `fullName`; do not send a separate `builders` field.
 
 ### `members` (JSON string)
 

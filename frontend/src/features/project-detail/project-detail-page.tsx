@@ -103,9 +103,6 @@ export function ProjectDetailPage({ id }: ProjectDetailPageProps) {
                 <span>Added {formatDate(project.createdAt)}</span>
               </div>
             </div>
-            <Link className="button button-primary detail-submit" href="/submit">
-              Submit a project
-            </Link>
           </section>
 
           <div className="detail-cover-frame">

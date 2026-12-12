@@ -31,32 +31,16 @@ export const memberSchema = z.object({
   role: z.enum(['designer', 'developer', 'team_lead'], { message: 'Choose a role' }),
 });
 
-const builders = z
-  .string()
-  .transform((value) => [
-    ...new Set(
-      value
-        .split(/[,;\n]/)
-        .map((name) => name.trim())
-        .filter(Boolean),
-    ),
-  ])
-  .pipe(
-    z
-      .array(z.string().max(100, 'Each name must be 100 characters or fewer'))
-      .min(1, 'Add at least one builder')
-      .max(20, 'Add 20 builders or fewer'),
-  );
-
 export const projectSchema = z.object({
   name: z.string().trim().min(1, 'Project name is required').max(100, 'Max 100 characters'),
   teamName: z.string().trim().min(1, 'Team name is required').max(100, 'Max 100 characters'),
   programme: z.string().trim().min(1, 'Programme is required').max(100, 'Max 100 characters'),
   year: z.coerce.number().int().min(2000, 'Select a valid year').max(2100, 'Select a valid year'),
   description: z.string().trim().min(1, 'Description is required').max(500, 'Max 500 characters'),
-  builders,
   githubUrl: githubUrl.optional(),
   liveUrl: liveUrl.optional(),
-  members: z.array(memberSchema),
-  // members: z.array(memberSchema).min(1, 'Add at least one team member')
+  members: z
+    .array(memberSchema)
+    .min(1, 'Add at least one team member')
+    .max(20, 'Add 20 team members or fewer'),
 });
