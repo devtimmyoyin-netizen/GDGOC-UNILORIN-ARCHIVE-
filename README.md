@@ -11,7 +11,7 @@ git clone https://github.com/Opeoluwa-Muritala/GDGOC-UNILORIN-ARCHIVE-.git
 cd GDGOC-UNILORIN-ARCHIVE-
 ```
 
-Configure the backend's root `.env` from `.env.example`, including `DATABASE_URL`. Set `NEXT_PUBLIC_API_URL=http://localhost:3000` in `frontend/.env.local` for local API requests.
+For local development, configure the backend's root `.env` from `.env.example`, including `DATABASE_URL`. Set `NEXT_PUBLIC_API_URL=http://localhost:3000` in `frontend/.env.local` for local API requests. In production, configure `DATABASE_URL` and any other required settings in the hosting provider's environment; the backend start command does not load a local `.env` file.
 
 ## Run, test, lint, and build
 
@@ -23,6 +23,13 @@ npm --prefix frontend run dev -- --port 3001
 ```
 
 The backend defaults to port 3000; the frontend uses port 3001 to avoid a port conflict.
+
+For production, build and start the backend with:
+
+```sh
+pnpm --dir backend build
+pnpm --dir backend start
+```
 
 ```sh
 npm --prefix frontend run lint
